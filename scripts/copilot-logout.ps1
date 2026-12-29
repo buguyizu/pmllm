@@ -1,12 +1,12 @@
-$copilotCli = Get-Command copilot -ErrorAction SilentlyContinue
+$localCopilot = Join-Path $PSScriptRoot "..\node_modules\.bin\copilot.cmd"
+$copilotCli = Get-Item $localCopilot -ErrorAction SilentlyContinue
 
 if (-not $copilotCli) {
-    $npmPrefix = npm prefix -g
-    $copilotCli = Get-Item (Join-Path $npmPrefix "copilot.cmd") -ErrorAction SilentlyContinue
+    $copilotCli = Get-Command copilot -ErrorAction SilentlyContinue
 }
 
 if (-not $copilotCli) {
-    Write-Error "GitHub Copilot CLI was not found."
+    Write-Error "GitHub Copilot CLI was not found. Run pnpm install in the project directory."
     exit 1
 }
 

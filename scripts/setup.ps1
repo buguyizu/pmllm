@@ -1,3 +1,7 @@
+param(
+    [switch]$SuppressKeyOutput
+)
+
 $ErrorActionPreference = "Stop"
 $projectRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
 $envPath = Join-Path $projectRoot.Path ".env"
@@ -43,8 +47,12 @@ if (-not $foundKey) {
 
 [System.IO.File]::WriteAllLines($envPath, $updatedLines, [System.Text.UTF8Encoding]::new($false))
 
-Write-Host ""
-Write-Host "Local API Key generated:"
-Write-Host $newKey
-Write-Host ""
-Write-Host "Configure this key as the API Key in your Agent."
+if ($SuppressKeyOutput) {
+    Write-Host "Local API Key generated."
+} else {
+    Write-Host ""
+    Write-Host "Local API Key generated:"
+    Write-Host $newKey
+    Write-Host ""
+    Write-Host "Configure this key as the API Key in your Agent."
+}

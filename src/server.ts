@@ -437,6 +437,25 @@ function cryptoRandomId(): string {
 
 async function main() {
   await app.listen({ host, port });
+  let isAuthenticated: boolean;
+  try {
+    ({ isAuthenticated } = await copilot.getAuthStatus());
+  } catch (error) {
+    app.log.error({ err: error }, "Could not verify Copilot authentication; connection details are not shown.");
+    return;
+  }
+
+  if (!isAuthenticated) {
+    process.stdout.write(
+      "\nCopilot is not signed in. Run `pnpm run copilot:login`, then restart the server.\n",
+    );
+    return;
+  }
+
+  const [clientApiKey] = localApiKeys;
+  process.stdout.write(
+    `\nAgent configuration:\nBase URL: http://127.0.0.1:${port}/v1\nAPI Key: ${clientApiKey}\nModel: copilot-proxy\n`,
+  );
 }
 
 main().catch((error) => {

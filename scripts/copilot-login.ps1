@@ -1,8 +1,6 @@
-$npmPrefix = npm prefix -g
-$copilotCommand = Join-Path $npmPrefix "copilot.cmd"
-
-if (Test-Path $copilotCommand) {
-    & $copilotCommand login --web-flow
+$localCopilot = Join-Path $PSScriptRoot "..\node_modules\.bin\copilot.cmd"
+if (Test-Path $localCopilot) {
+    & $localCopilot login --web-flow
     exit $LASTEXITCODE
 }
 
@@ -12,5 +10,5 @@ if ($installedCommand) {
     exit $LASTEXITCODE
 }
 
-Write-Error "GitHub Copilot CLI was not found. Run npm install -g @github/copilot."
+Write-Error "GitHub Copilot CLI was not found. Run pnpm install in the project directory."
 exit 1
